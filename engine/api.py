@@ -329,6 +329,9 @@ def create_app(path=None, clock=None, provider=None):
     def index():
         return FileResponse(ROOT / "web/index.html")
 
+    from engine.investigation.api import register
+
+    register(app, prefix, Actor, ID, base_engine)
     app.mount("/assets", StaticFiles(directory=ROOT / "web"), name="assets")
     return app
 

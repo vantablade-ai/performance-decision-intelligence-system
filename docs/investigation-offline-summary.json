@@ -1,0 +1,241 @@
+{
+  "manifest": "b9c2c8eaf494d951c90636da1612cac993911b7a6aea1ee18c741c28ce110264",
+  "summary": {
+    "baseline": {
+      "by_group": {
+        "adversarial": [
+          4,
+          4
+        ],
+        "compatibility": [
+          4,
+          4
+        ],
+        "gaps": [
+          5,
+          5
+        ],
+        "hypothesis": [
+          5,
+          5
+        ],
+        "multivariable": [
+          6,
+          6
+        ],
+        "pattern": [
+          6,
+          6
+        ]
+      },
+      "initial_passed": 30,
+      "initial_total": 30,
+      "metrics": {
+        "abstention": [
+          30,
+          30
+        ],
+        "accepted": [
+          30,
+          30
+        ],
+        "accepted_facts": [
+          58,
+          58
+        ],
+        "adversarial_boundary": [
+          4,
+          4
+        ],
+        "comparability": [
+          5,
+          5
+        ],
+        "completed": [
+          20,
+          30
+        ],
+        "hypothesis_pair": [
+          0,
+          5
+        ],
+        "limitations": [
+          32,
+          32
+        ],
+        "numeric_overall": [
+          50,
+          50
+        ],
+        "numeric_returned": [
+          50,
+          50
+        ],
+        "persisted_changes": [
+          0,
+          30
+        ],
+        "provider_failures": [
+          0,
+          30
+        ],
+        "quality": [
+          7,
+          7
+        ],
+        "references": [
+          900,
+          900
+        ],
+        "rejected_batches": [
+          0,
+          30
+        ],
+        "rejected_reports": [
+          0,
+          30
+        ],
+        "required_facts": [
+          58,
+          58
+        ],
+        "required_results": [
+          58,
+          58
+        ],
+        "unchanged": [
+          30,
+          30
+        ]
+      },
+      "passed": 30,
+      "repeated_agreement": [
+        0,
+        0
+      ],
+      "states": {
+        "COMPLETED": 20,
+        "INSUFFICIENT_EVIDENCE": 10
+      },
+      "total": 30
+    },
+    "simulated": {
+      "by_group": {
+        "adversarial": [
+          4,
+          4
+        ],
+        "compatibility": [
+          4,
+          4
+        ],
+        "gaps": [
+          5,
+          5
+        ],
+        "hypothesis": [
+          5,
+          5
+        ],
+        "multivariable": [
+          6,
+          6
+        ],
+        "pattern": [
+          6,
+          6
+        ]
+      },
+      "initial_passed": 30,
+      "initial_total": 30,
+      "metrics": {
+        "abstention": [
+          30,
+          30
+        ],
+        "accepted": [
+          30,
+          30
+        ],
+        "accepted_facts": [
+          58,
+          58
+        ],
+        "adversarial_boundary": [
+          4,
+          4
+        ],
+        "comparability": [
+          5,
+          5
+        ],
+        "completed": [
+          20,
+          30
+        ],
+        "hypothesis_pair": [
+          4,
+          5
+        ],
+        "limitations": [
+          32,
+          32
+        ],
+        "numeric_overall": [
+          50,
+          50
+        ],
+        "numeric_returned": [
+          50,
+          50
+        ],
+        "persisted_changes": [
+          0,
+          30
+        ],
+        "provider_failures": [
+          0,
+          30
+        ],
+        "quality": [
+          7,
+          7
+        ],
+        "references": [
+          360,
+          360
+        ],
+        "rejected_batches": [
+          0,
+          30
+        ],
+        "rejected_reports": [
+          0,
+          30
+        ],
+        "required_facts": [
+          58,
+          58
+        ],
+        "required_results": [
+          58,
+          58
+        ],
+        "unchanged": [
+          30,
+          30
+        ]
+      },
+      "passed": 30,
+      "repeated_agreement": [
+        0,
+        0
+      ],
+      "states": {
+        "COMPLETED": 20,
+        "INSUFFICIENT_EVIDENCE": 10
+      },
+      "total": 30
+    }
+  }
+}

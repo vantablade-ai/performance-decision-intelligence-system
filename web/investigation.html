@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Performance Investigation | VantaBlade</title>
+<link rel="stylesheet" href="/assets/styles.css">
+<style>
+#lab {max-width:1240px} #lab section,#lab article {border:1px solid var(--border);background:white;padding:1.3rem;border-radius:10px;margin:1rem 0;min-width:0}
+#lab .bar {display:flex;flex-wrap:wrap;align-items:end;gap:.75rem}
+#lab label {display:grid;gap:.4rem;font-weight:600}
+#lab input,#lab select {min-width:0;max-width:100%;padding:.6rem;border:1px solid #a7bab0;border-radius:5px;font:inherit}
+#lab .grow {flex:1 1 270px}
+#lab details {padding:.6rem 0;border-top:1px solid var(--border)}
+#lab summary {cursor:pointer;overflow-wrap:anywhere}
+#lab pre {white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6f4;padding:.75rem}
+#lab .split {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,410px),1fr));gap:1rem}
+#lab .flag {color:#913217;font-weight:bold}
+#lab .marks {display:flex;gap:.6rem;flex-wrap:wrap}
+#lab .marks button {background:#e5f0e9;color:#125341;text-align:left}
+#lab .marks button[aria-pressed=true] {background:#155b49;color:white}
+#lab .plot {display:flex;gap:5px;height:180px;margin:1.5rem 0}
+#lab .plot button {flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:end;padding:0;background:white;border:0}
+#lab .plot span {display:block;width:70%;background:#257360;border-radius:4px 4px 0 0}
+#lab .plot .estimate {background:#bb8325}
+#lab .plot button:hover span {background:#192728}
+#lab .interpret {background:#fdf7ec;padding:1rem}
+#lab h1 {font-size:clamp(2rem,4vw,3.6rem)}
+#lab p {line-height:1.55;overflow-wrap:anywhere}
+#lab .metrics {display:flex;gap:.5rem;flex-wrap:wrap}
+@media(max-width:660px){#lab .plot{font-size:.65rem;gap:1px}#lab section{padding:.65rem}.topbar{flex-wrap:wrap;padding:12px}}
+</style><script defer src="/assets/investigation.js"></script></head>
+<body><header class="topbar"><a class="wordmark" href="/">VANTABLADE<span> / ENGINEERING</span></a><a href="/">Decision Integrity ↗</a></header>
+<main id="lab">
+<p class="eyebrow">SYNTHETIC ATHLETE LAB</p>
+<h1>AI Performance Investigation</h1>
+<p>Start with strength divergence. Compare measured changes, explore possible explanations and check the original readings. Only the separate Decision Integrity workspace can change a training plan.</p>
+<form id="work">
+<section>
+<div class="bar"><label class="grow">Synthetic athlete profile<select id="profile"><option value="A">Strength divergence</option></select></label>
+<label>First week<input id="start" type="number" min="1" max="9" value="1" required></label>
+<label>Last week<input id="end" type="number" min="2" max="10" value="10" required></label></div>
+<h2 id="objective"></h2><p id="period"></p>
+<div class="marks" id="marks"></div>
+<div class="bar"><label class="grow">Chart metric<select id="metric"></select></label><strong id="trend"></strong></div>
+<div class="plot" id="plot"></div>
+<small>Bars start at zero. Gold indicates estimates. Select a week to check the original source. RSI uses jump height and ground contact time.</small>
+<div id="evidence"></div>
+<details><summary>Correct a synthetic observation</summary>
+<div class="bar"><label>Source reading<select id="reading"></select></label><label>Revised value<input id="value" type="number" step="any" min="0" max="1000000"></label><label>Quality<select id="quality"><option>measured</option><option>estimated</option><option>missing</option><option>invalidated</option></select></label>
+<small id="setup"></small><button type="button" id="revisions" class="secondary">View revision log</button><button type="button" id="save" class="secondary">Save new revision</button></div></details>
+</section>
+<section><details id="imported-panel"><summary>Related strength-session export</summary>
+<p>This is a separate dated session from the original evidence store, not a weekly test. Select it to make the source available to the investigation without blending it into longitudinal trends.</p>
+<div id="imported-source"></div>
+<label><span>Include imported strength session in investigation</span><input id="include-strength" type="checkbox"></label></details>
+<div class="bar"><label class="grow">Guided question<select id="guide"></select></label>
+<label>Investigation mode<select id="mode"></select></label></div>
+<div class="bar"><label class="grow">Question · synthetic data only<input maxlength="300" minlength="3" required id="question"></label><button class="primary" id="submit">Run investigation</button></div>
+<p>Run the baseline first, then select scripted simulation for the same period. Scripts use predefined rules. Live runs require separate server authorization and a guided question.</p>
+</section>
+</form>
+<p role="status" id="feedback"></p>
+<h2>Investigation history</h2>
+<div class="bar"><label class="grow">Open report<select id="archive"></select></label><button id="refresh" class="secondary">Refresh</button></div>
+<div class="split" id="comparison"></div>
+<a href="/">Review the separate strength prescription in Decision Integrity ↗</a>
+</main></body></html>

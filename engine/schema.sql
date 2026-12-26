@@ -105,3 +105,14 @@ WHEN (SELECT state FROM decisions WHERE tenant=NEW.tenant AND athlete=NEW.athlet
 BEGIN SELECT RAISE(ABORT,'approved_decision_required'); END;
 CREATE INDEX IF NOT EXISTS audit_scope ON audit(tenant,athlete,id);
 COMMIT;
+
+CREATE TABLE IF NOT EXISTS investigation_log (
+ seq INTEGER PRIMARY KEY, tenant TEXT NOT NULL, athlete TEXT NOT NULL, profile TEXT NOT NULL,
+ actor TEXT NOT NULL, run TEXT NOT NULL, kind TEXT NOT NULL, body TEXT NOT NULL,
+ recorded TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY(tenant,athlete) REFERENCES athletes
+);
+CREATE INDEX IF NOT EXISTS investigation_scope ON investigation_log(tenant,athlete,profile,run,seq);
+CREATE UNIQUE INDEX IF NOT EXISTS investigation_final ON investigation_log(run) WHERE kind='final';
+CREATE UNIQUE INDEX IF NOT EXISTS investigation_seed ON investigation_log(tenant,athlete,profile) WHERE kind='seed';
+CREATE UNIQUE INDEX IF NOT EXISTS investigation_creation ON investigation_log(run) WHERE kind='created';

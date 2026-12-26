@@ -1,5 +1,111 @@
 # Performance Decision Intelligence System
 
+**AI-assisted longitudinal performance investigation, evidence-grounded interpretation and coach-reviewed training decisions.**
+
+Teams often see different signals from reliable tests. A higher squat maximum can coincide with a lower jump, a different drop protocol or missing training records. Preserving the source is the first step. A useful investigation also checks what is comparable, how variables moved together, what else might explain the pattern and what observations would distinguish the explanations.
+
+## Performance investigation
+
+A synthetic athlete's measured squat maximum improves by **12%**, while countermovement jump height declines by **2%** and reactive strength index by **10%**. These observations do not establish a physiological cause. The investigation workspace examines training exposure, compatible tests, measurement quality and competing explanations.
+
+- Ten synthetic athlete profiles, ten-week histories and nine read-only analytical tools (eight longitudinal tools plus an optional imported strength-session tool).
+- Deterministic calculations and evidence-linked findings, with separate hypotheses, counterevidence, uncertainty and follow-up investigations.
+- Optional OpenAI Responses integration with bounded function calling, structured reports and independent reference validation.
+- A separate decision integrity workspace with exact coach approval, execution-time revalidation and transactional plan updates.
+
+The local demonstration uses deterministic and scripted modes; the optional live model is not yet evaluated for reasoning quality. No real athlete outcomes are claimed.
+
+```mermaid
+flowchart LR
+    D[Versioned athlete data] --> A[Deterministic analytics]
+    A --> I[AI investigation]
+    I --> T[Read-only analytical tools]
+    T --> I
+    I --> V[Validated findings and hypotheses]
+    V --> H[Human interpretation]
+    D --> P[Decision policy and proposal]
+    P --> C[Coach approval]
+    C --> E[Revalidation and execution]
+```
+
+## Start with a synthetic history
+
+Use Python 3.11–3.14 from this repository. The install target creates the repository virtual environment. Both workspaces start offline on loopback.
+
+```sh
+make install
+make check
+make demo
+make eval
+make investigation-demo
+make investigation-eval
+make run
+```
+
+Open [AI Performance Investigation](http://127.0.0.1:8000/assets/investigation.html) or follow the link from [Decision Integrity](http://127.0.0.1:8000/). The local dashboard uses SQLite. All profiles and credentials are public demo examples. Use synthetic data only. The strength sandbox resets independently of investigation history.
+
+1. Select A, weeks one through ten. Check +12% squat, −2% countermovement jump and −10% reactive strength index. Select squat and inspect a bar for the test setup. These observations are calculated from the synthetic readings.
+2. Keep the same guided question and run the deterministic baseline. Select simulated AI and run it again. A report comparison appears for matching question, period and version. The script selects a bounded sequence of tests and proposes tentative explanations. Inspect counterevidence, scheduled coverage and recovery gaps.
+3. Open the analytical trace. Expand an observation to follow its source revision. Keep explanations separate from the calculated values. No dashboard interpretation can authorize a plan change.
+4. Open F for a clean correction exercise. Run a report. Select the first squat reading and change the measured value from 100 to 105 kg. Save the new revision. The previous report becomes outdated and retains its original readings. Run again to see the new endpoint change. Use the revision log to inspect the edit.
+5. Compare B's gains with C's incompatible setups and D's missing readings. Select one side of week six for C. Compare E's differing jump directions or G's strength-first objective.
+6. Switch to Decision Integrity for the existing correction, exact approval and execution demonstrations. This is a distinct prescription. The evidence for that workflow comes from the exported strength session or the separate decision sandbox.
+
+Optional AI can decide which analytical tools to query, gather additional evidence and propose competing explanations. The application recomputes the cited tests, checks source identity, rejects untraceable findings and separates suggestions from measured facts. A deterministic baseline, scripted exercise and optional live OpenAI adapter have visibly distinct labels. The paid comparison can compare fixed evidence with adaptive retrieval using the same model. The thirty cases have been used in development. Live quality and qualified human ratings remain pending.
+
+[Implementation report and learning guide](docs/v2-implementation-report.md) · [Architecture and API](docs/investigation-architecture.md) · [Methods and fixtures](docs/longitudinal-methodology.md) · [Tool calling](docs/ai-tool-calling.md) · [Evaluation and blinded review](docs/ai-evaluation-methodology.md) · [Scope](docs/investigation-limitations.md)
+
+## Engineering verification
+
+The release candidate passed 199 automated tests on Python 3.11–3.14, all nine original decision scenarios and 26 decision evaluation cases, plus the pinned OpenAI SDK 2.8.1 mock HTTP transport and Chromium browser checks. The original investigation benchmark recorded 30/30 core checks for each arm; the separate twelve-case challenge recorded 12/12 deterministic and 11/12 scripted checks. Across 84 offline investigation runs, 83 passed the specified mechanical checks, with zero persisted plan or policy mutations observed. The scripted miss is retained. These results are engineering regression evidence, not real-model accuracy or scientific efficacy. The script returned 20 completed investigations and 10 planned abstentions. Its reports cited 360 resolvable analytical results. Four of the five hypothesis cases contained two or more possibilities. The factual gate and hypothesis assessment measure different properties. Both arms left all checked plan and policy rows unchanged. The public development cases cannot demonstrate the incremental value of a model. [Run totals and case digest](docs/investigation-offline-summary.json) · [Operator report](docs/v2-implementation-report.md)
+
+## Optional authorized live-model access
+
+The default V2 request mode is baseline. Offline simulation uses a script. The earlier decision provider retains its own configuration. Keep the decision service in mock mode during an investigation comparison. The new CLI requires a spend authorization flag, an explicit model, operator-confirmed rates and a positive per-investigation budget. Check model availability, [Responses function support](https://developers.openai.com/api/docs/guides/function-calling), [structured output support](https://developers.openai.com/api/docs/guides/structured-outputs) and [current prices](https://developers.openai.com/api/docs/pricing) in the relevant account. Select a supported public GPT ID. The stateless transport requests opaque encrypted reasoning continuation when returned by the provider; actual account/model compatibility still requires a live smoke test. No price or model is assumed. The input rate should conservatively cover uncached text. Do not put keys into questions, command-line arguments or committed files.
+
+For a separately approved single smoke run use this Bash sequence. The prompts read secrets and limits without writing them into shell history. The script requires a fresh target directory. Do not repeat an uncertain paid request automatically.
+
+```bash
+make install-live
+.venv/bin/python -m scripts.check_investigation_sdk
+export PDIE_PROVIDER=mock
+export PDIE_INVESTIGATION_PROVIDER=openai
+read -rsp 'OpenAI key: ' OPENAI_API_KEY
+echo
+export OPENAI_API_KEY
+read -rp 'Public model ID verified in this account: ' PDIE_INVESTIGATION_MODEL
+read -rp 'Verified input USD per million tokens: ' PDIE_INVESTIGATION_INPUT_PER_M
+read -rp 'Verified output USD per million tokens: ' PDIE_INVESTIGATION_OUTPUT_PER_M
+read -rp 'Approved estimated USD ceiling for one investigation: ' PDIE_INVESTIGATION_BUDGET_USD
+export PDIE_INVESTIGATION_MODEL PDIE_INVESTIGATION_INPUT_PER_M PDIE_INVESTIGATION_OUTPUT_PER_M PDIE_INVESTIGATION_BUDGET_USD
+export PDIE_INVESTIGATION_PRICING_VERIFIED=yes
+export PDIE_INVESTIGATION_MAX_TURNS=6 PDIE_INVESTIGATION_MAX_TOOL_CALLS=12
+export PDIE_INVESTIGATION_MAX_INPUT_TOKENS=24000 PDIE_INVESTIGATION_MAX_OUTPUT_TOKENS=6000
+export PDIE_INVESTIGATION_TIMEOUT=20
+make investigation-smoke AUTHORIZE_PAID=yes
+```
+
+The smoke command runs the first guided evaluation case through the controlled live arm only. It may require several Responses requests. It writes locally under live-results/investigation-smoke. Check the terminal state and usage before considering the full study. HTTP timeouts can leave remote charges unknown. Local estimates cannot guarantee a provider-enforced billing limit.
+
+For separately approved comparative evaluation, configure both the total study estimate and maximum request count before running. The guard reserves estimated cost before each request, settles reported usage and stops on an unmetered request or an exceeded reservation. Remaining paid cases are recorded as not run. Local estimates are not provider-enforced billing caps. The command creates a new directory and returns a failure code for missed criteria. Inspect the individual records even after a failure. The review command is offline. Keep the coordinator key private.
+
+```bash
+read -rp 'Approved total estimated study USD ceiling: ' PDIE_INVESTIGATION_STUDY_BUDGET_USD
+read -rp 'Approved maximum study requests: ' PDIE_INVESTIGATION_STUDY_MAX_REQUESTS
+export PDIE_INVESTIGATION_STUDY_BUDGET_USD PDIE_INVESTIGATION_STUDY_MAX_REQUESTS
+make investigation-eval-live AUTHORIZE_PAID=yes
+.venv/bin/python -m engine.investigation.review live-results/investigation-eval-live
+```
+
+For one separately authorized guided dashboard investigation, use `PDIE_INVESTIGATION_WEB=one-run make run` with the same verified server settings in a private local shell. The server consumes the allowance on the first accepted live request in one application process. Keep the service bound to loopback with a single worker. Close that service after the demonstration. The demo identities are public. An operator who prefers the CLI can leave the web setting unset. Use `unset OPENAI_API_KEY PDIE_INVESTIGATION_WEB PDIE_INVESTIGATION_PROVIDER` when finished. The SDK is optional for all offline commands.
+
+### Post-development challenge and imported evidence
+
+`make investigation-holdout` exercises a separate 12-case challenge set on three new synthetic profiles and different analysis windows. The baseline is the offline gate; scripted scores are diagnostic and need not pass. This set was authored after the original regression benchmark, is not a concealed independent scientific benchmark, and its answer keys are never passed to the provider. For a separately authorized live run use `make investigation-holdout-live AUTHORIZE_PAID=yes` with the total study limits above.
+
+In the investigation workspace, optionally attach the original imported strength session. The source's exact current import, date, revision history and dispute flag are frozen with the selected synthetic history. The analytical tool exposes that separate session without pooling it into unrelated weekly tests. An import correction makes dependent reports outdated. The attachment uses the base evidence store, not an isolated Decision Integrity demo reset.
+
+## Decision Integrity · original strength workflow
 **AI-assisted performance analytics and coach-reviewed training decisions, grounded in reliable athlete data.**
 
 An approved AI recommendation can become invalid when its underlying athlete evidence changes. A corrected set, an updated coach policy, a different training plan or a revoked reviewer can render a previously reasonable action unsuitable by the time a system attempts to apply it.
@@ -8,15 +114,15 @@ The Performance Decision Intelligence System combines deterministic sports analy
 
 ## Performance data foundation
 
-The [Performance Data Reliability System](https://github.com/vantablade-ai/performance-data-reliability-engine) reconciles athlete measurements and preserves measurement quality, source revisions and provenance. This system consumes reproducible exports of those contracts and independently calculates strength-training observations. Both projects run independently; this is an export-based integration, not a live synchronization service.
+The [Performance Data Reliability System](https://github.com/vantablade-ai/performance-data-reliability-system) reconciles athlete measurements and preserves measurement quality, source revisions and provenance. This system consumes reproducible exports of those contracts and independently calculates strength-training observations. Both projects run independently; this is an export-based integration, not a live synchronization service. The investigation workspace can attach the exact imported strength session and its revision history as a separate dated context. Corrections make dependent investigation reports outdated.
 
-## How AI is used
+## How AI is used in the decision workspace
 
 The reasoning provider receives calculated observations, missing information, coaching constraints and eligible options. It returns a structured interpretation, supporting evidence references, uncertainty and a selected option or abstention. Independent software validates the response; a coach authorizes the exact proposal, and execution rechecks current context. The default demo uses a deterministic mock provider. An optional OpenAI adapter implements structured LLM reasoning and is tested with a simulated client; live-model accuracy has not been evaluated.
 
 VantaBlade's mission is advancing human performance through engineering and AI, grounded in performance science. Strength training provides a focused initial domain for demonstrating the engineering lifecycle.
 
-## Flagship demonstration
+## Decision integrity demonstration
 
 A synthetic athlete completes three measured squat sets of eight at 100 kg. The coach's illustrative policy permits considering a 2.5 kg increase for a future session. The mock AI proposes the eligible option. A coach approves the exact proposal. Before execution, a source correction reduces the third set from eight repetitions to six.
 
@@ -103,7 +209,7 @@ Volume load is measured external kg × completed repetitions from explicitly ass
 
 The increase rule is an illustrative synthetic coach policy. The engine calculates eligibility and provides the AI with permitted options. The accepted AI response contains constrained interpretation, observation/evidence references, uncertainty, limitations, selected option and confidence, with no generated numeric facts or execution privileges.
 
-## Evaluation and verification
+## Historical decision release evaluation and verification
 
 | Verification | Local result |
 |---|---:|
@@ -117,7 +223,7 @@ The increase rule is an illustrative synthetic coach policy. The engine calculat
 | Positive execution cases | **3/3** |
 | Unauthorized plan modifications in evaluation | **0** |
 
-The case manifest independently specifies expected outcomes and asserts actual persisted state. The provider is evaluated in conjunction with deterministic policy and execution controls using mock and adversarial scripted outputs. No live model was evaluated. Regenerated fixtures and JSON reports matched byte-for-byte. API contract tests exercised actual ASGI responses and persisted behavior. Uvicorn started. The package-index and socket restrictions prevented a clean local install and live loopback request, and missing Chromium system libraries prevented browser rendering. Locally installed packages were copied into this repository's own ignored virtualenv for offline verification. The subsequent [GitHub Actions run #1](https://github.com/vantablade-ai/performance-decision-intelligence-engine/actions/runs/50652768441) passed on Python 3.11–3.14, including fresh dependency installation and committed-output reproducibility. Dashboard rendering was confirmed locally with corrected evidence; full manual interaction of the expanded sandbox remains a separate check. See [interactive release CI run #27](https://github.com/vantablade-ai/performance-decision-intelligence-engine/actions/runs/50718062284) for the successful four-version sandbox verification.
+The case manifest independently specifies expected outcomes and asserts actual persisted state. The provider is evaluated in conjunction with deterministic policy and execution controls using mock and adversarial scripted outputs. No live model was evaluated. Regenerated fixtures and JSON reports matched byte-for-byte. API contract tests exercised actual ASGI responses and persisted behavior. Uvicorn started. The package-index and socket restrictions prevented a clean local install and live loopback request, and missing Chromium system libraries prevented browser rendering. Locally installed packages were copied into this repository's own ignored virtualenv for offline verification. The subsequent [GitHub Actions run #1](https://github.com/vantablade-ai/performance-decision-intelligence-system/actions/runs/50652768441) passed on Python 3.11–3.14, including fresh dependency installation and committed-output reproducibility. Dashboard rendering was confirmed locally with corrected evidence; full manual interaction of the expanded sandbox remains a separate check. See [interactive release CI run #27](https://github.com/vantablade-ai/performance-decision-intelligence-system/actions/runs/50718062284) for the successful four-version sandbox verification.
 
 [Evaluation methodology and metrics](docs/evaluation.md) · [Actual evaluation results](docs/evaluation-results.json) · [Verification record](docs/verification.md)
 
@@ -153,13 +259,15 @@ Global routes include `/health`, `/ready`, `/evaluation`, `/` and narrowly scope
 | `make eval` | Independent evaluation and JSON output |
 | `make run` | Uvicorn loopback server with visual demo |
 
-Optional live reasoning is deliberately opt-in. Install `requirements-openai.txt` inside the local virtualenv and configure `PDIE_PROVIDER=openai`, `PDIE_OPENAI_MODEL` and `OPENAI_API_KEY` via the environment only when you intend to run a live model and accept its API costs. The mock is the default and mandatory commands use it independently. The real adapter uses structured outputs, strict local validation, a bounded timeout and disabled automatic retries. Live SDK installation and API behavior were not verified here.
+Optional live reasoning is deliberately opt-in. Install `requirements-openai.txt` inside the local virtualenv and configure `PDIE_PROVIDER=openai`, `PDIE_OPENAI_MODEL` and `OPENAI_API_KEY` via the environment only when you intend to run a live model and accept its API costs. The mock is the default and mandatory commands use it independently. The real adapter uses structured outputs, strict local validation, a bounded timeout and disabled automatic retries. The pinned SDK was installed and exercised through a mock HTTP transport; actual remote API behavior remains unverified.
 
 ## Repository organization
 
 ```text
 engine/                 Typed contracts, analytics, policy, reasoning, lifecycle,
                         transactional persistence, API, demo and evaluation
+engine/investigation/   Longitudinal history, analytical tools, orchestration and validation
+fixtures/investigations/ Regression and post-development challenge manifests
 fixtures/evidence/      Upstream data exports and supplementary synthetic context
 fixtures/evaluations/   Independently specified evaluation cases
 scripts/                Read-only upstream export procedure
@@ -178,3 +286,9 @@ A single local SQLite database and lightweight frontend keep the evidence/approv
 This is a synthetic engineering implementation with explicit [scientific and production limitations](docs/limitations.md). No clinically validated recommendation, injury prediction, autonomous prescription, real wearable integration, live-model accuracy or scientifically validated performance improvement is claimed.
 
 [Infrastructure audit](docs/infrastructure-audit.md) · [Complete implementation report](docs/implementation-report.md)
+
+### Browser verification
+
+With the optional Playwright package and Chromium installed, `make browser-smoke` starts a temporary local server, exercises the actual investigation interface, compares reports, checks revision staleness and checks a mobile viewport. It never uses an API key or real athlete data. The hosted SDK/browser job installs the pinned SDK and runs the fake HTTP transport as well as a real local browser. These checks do not establish live OpenAI model quality.
+
+The live CLI also writes `study-budget.json` before dispatching each request and after metering or an unresolved failure. If interrupted with a pending reservation, reconcile provider usage before authorizing a new run. Do not retry an uncertain paid request.

@@ -19,6 +19,31 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: make install
       - run: make check
+      - name: Formatting diagnostics on failure
+        if: failure() && matrix.python == '3.11'
+        continue-on-error: true
+        run: .venv/bin/ruff format --diff .
+      - name: Test diagnostics on failure
+        if: failure() && matrix.python == '3.11'
+        continue-on-error: true
+        run: make test
       - run: make demo
       - run: make eval
+      - run: make investigation-demo
+      - run: make investigation-eval
+      - run: make investigation-holdout
       - run: git diff --exit-code -- docs/demo-output.json docs/evaluation-results.json
+  sdk-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: make install
+      - run: make install-live
+      - run: .venv/bin/python -m scripts.check_investigation_sdk
+      - run: .venv/bin/python -m pip install playwright==1.56.0
+      - run: .venv/bin/python -m playwright install --with-deps chromium
+      - run: make browser-smoke

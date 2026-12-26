@@ -23,6 +23,7 @@ class Store:
             db.executescript(Path(__file__).with_name("schema.sql").read_text())
             for table in (
                 "evidence",
+                "investigation_log",
                 "plans",
                 "policies",
                 "snapshots",
